@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#17366f">
+<meta name="description" content="LSPU College of Computer Studies On-the-Job Training Monitoring System">
+<title>CCS OJT Monitoring System | LSPU</title>
+<link rel="stylesheet" href="assets/css/landing.css">
+</head>
+<body>
+<div class="topline"></div>
+<header class="site-header">
+  <a class="identity" href="./" aria-label="LSPU CCS OJT home">
+    <span class="seal">LSPU<small>CCS</small></span>
+    <span><b>LAGUNA STATE POLYTECHNIC UNIVERSITY</b><small>College of Computer Studies · Santa Cruz Campus</small></span>
+  </a>
+  <nav><a href="#about">About</a><a href="#features">System Features</a><a href="#access">User Access</a><a class="nav-login" data-app-link href="#">Open OJT Portal <span>↗</span></a></nav>
+  <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+</header>
+<main>
+<section class="hero">
+  <div class="hero-copy">
+    <div class="eyebrow"><i></i> COLLEGE OF COMPUTER STUDIES</div>
+    <h1>From classroom learning to <em>industry experience.</em></h1>
+    <p class="lead">A centralized platform for coordinating, monitoring, and evaluating the On-the-Job Training journey of BSIT and BSCS students.</p>
+    <div class="actions"><a class="btn btn-gold" data-app-link href="#">Access OJT Portal <span>↗</span></a><a class="btn btn-ghost" href="#about">Explore the system <span>↓</span></a></div>
+    <p class="micro">For authorized LSPU CCS students, faculty advisers, coordinators, and administrators.</p>
+  </div>
+  <div class="hero-visual" aria-label="OJT monitoring overview illustration">
+    <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+    <div class="visual-card">
+      <div class="visual-head"><span class="dot"></span><span>OJT MONITORING OVERVIEW</span><b>CCS</b></div>
+      <div class="visual-title">Student Progress</div>
+      <div class="progress-row"><span>Pre-OJT requirements</span><b>Track</b></div><div class="bar"><i style="width:82%"></i></div>
+      <div class="progress-row"><span>Weekly accomplishment</span><b>Review</b></div><div class="bar"><i style="width:68%"></i></div>
+      <div class="progress-row"><span>Rendered training hours</span><b>Monitor</b></div><div class="bar"><i style="width:54%"></i></div>
+      <div class="visual-foot"><span>BSIT</span><span>BSCS</span><span>ADVISER</span></div>
+    </div>
+    <div class="floating-tag"><span>✓</span> One coordinated OJT workflow</div>
+  </div>
+</section>
+<section class="trust-strip"><div><b>BSIT</b><span>Information Technology</span></div><div><b>BSCS</b><span>Computer Science</span></div><div><b>ONE PORTAL</b><span>Connected OJT coordination</span></div></section>
+<section class="section" id="about"><div class="section-intro"><div class="eyebrow dark"><i></i> ABOUT THE PLATFORM</div><h2>OJT coordination, in one place.</h2><p>The CCS OJT Monitoring System supports the key stages of internship preparation and implementation—from student profiling and document submission to adviser monitoring and accomplishment reporting.</p></div>
+<div class="about-grid"><article class="about-card"><span class="number">01</span><h3>Prepare</h3><p>Collect student information, OJT preferences, skills assessment, and pre-deployment requirements.</p></article><article class="about-card"><span class="number">02</span><h3>Monitor</h3><p>Record attendance, review weekly accomplishments, and document adviser monitoring activities.</p></article><article class="about-card"><span class="number">03</span><h3>Evaluate</h3><p>Follow student progress and support coordinated evaluation and reporting across the program.</p></article></div></section>
+<section class="feature-section" id="features"><div class="section"><div class="section-intro"><div class="eyebrow dark"><i></i> SYSTEM CAPABILITIES</div><h2>Designed around the OJT lifecycle.</h2><p>Role-based access keeps information relevant to each participant's responsibilities.</p></div>
+<div class="feature-grid">
+<div class="feature"><span>▤</span><h3>Student Profiling</h3><p>Student records, OJT preferences, skills inventory, and work-readiness information.</p></div>
+<div class="feature"><span>▧</span><h3>Document Management</h3><p>Centralized submission and tracking of required pre-OJT documents.</p></div>
+<div class="feature"><span>◷</span><h3>Attendance & Hours</h3><p>Time-in, time-out, and rendered-hour monitoring.</p></div>
+<div class="feature"><span>▥</span><h3>Weekly Accomplishments</h3><p>Structured weekly reports for student and adviser review.</p></div>
+<div class="feature"><span>◎</span><h3>Adviser Monitoring</h3><p>Adviser assignments, monitoring records, and progress follow-up.</p></div>
+<div class="feature"><span>⌁</span><h3>Program Oversight</h3><p>Consolidated views for authorized coordinators, dean, and system administrator.</p></div>
+</div></div></section>
+<section class="access-section" id="access"><div class="access-inner"><div><div class="eyebrow"><i></i> SECURE ROLE-BASED ACCESS</div><h2>The right information.<br>For the right role.</h2><p>Sign in using your authorized Google account. Access is provisioned by the System Administrator; public self-registration is not available.</p><a class="btn btn-gold" data-app-link href="#">Continue to secure sign in <span>↗</span></a></div>
+<div class="roles"><div><b>STUDENT</b><span>Submit requirements, attendance, and weekly reports.</span></div><div><b>FACULTY ADVISER</b><span>Monitor assigned students and review progress.</span></div><div><b>PROGRAM COORDINATOR</b><span>Manage program records, deployment, and reports.</span></div><div><b>DEAN / SYSTEM ADMIN</b><span>Program oversight or system-wide administration.</span></div></div></div></section>
+</main>
+<footer><div class="footer-inner"><div class="identity"><span class="seal small-seal">LSPU<small>CCS</small></span><span><b>LSPU · COLLEGE OF COMPUTER STUDIES</b><small>Santa Cruz Campus</small></span></div><p>© <span id="year"></span> Laguna State Polytechnic University. For authorized academic use.</p></div></footer>
+<script src="assets/js/config.js"></script><script>
+const appUrl=(window.OJT_CONFIG&&window.OJT_CONFIG.APP_URL)||"";
+document.querySelectorAll("[data-app-link]").forEach(a=>{if(appUrl){a.href=appUrl;a.target="_blank";a.rel="noopener";}else{a.href="#access";a.addEventListener("click",e=>{e.preventDefault();alert("The Apps Script application URL has not been configured yet. Set APP_URL in assets/js/config.js.");});}});
+document.getElementById("year").textContent=new Date().getFullYear();
+const toggle=document.querySelector(".menu-toggle");toggle.addEventListener("click",()=>{const open=document.querySelector(".site-header").classList.toggle("menu-open");toggle.setAttribute("aria-expanded",String(open));});
+</script>
+</body></html>

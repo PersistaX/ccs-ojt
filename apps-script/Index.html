@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><base target="_top"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102957"><title>CCS OJT Monitoring System | LSPU</title>
+<?!= include_('Styles'); ?><script src="https://accounts.google.com/gsi/client" async defer></script></head>
+<body>
+<div id="login" class="login-wrap"><div class="login-card">
+  <div class="seal">LSPU<br><b>CCS</b></div><div class="eyebrow">LAGUNA STATE POLYTECHNIC UNIVERSITY</div>
+  <h1>CCS OJT Monitoring System</h1><p><strong>College of Computer Studies</strong><br>Santa Cruz Campus</p>
+  <p>Sign in using your authorized Google account to access your OJT workspace.</p>
+  <div id="googleButton"></div><div id="loginMsg" class="message"></div>
+  <small>Access is limited to accounts registered by the OJT System Administrator. If you need access, please contact your program coordinator.</small>
+</div></div>
+<div id="app" class="hidden">
+<header><b>LSPU · CCS OJT MONITORING</b><span id="who"></span><button id="logout" class="light">Sign out</button></header>
+<div class="shell"><nav id="nav">
+<button data-page="dashboard">▦ &nbsp; Dashboard</button><button data-page="students">♙ &nbsp; Students</button>
+<button data-page="questionnaire">▤ &nbsp; Pre-OJT Questionnaire</button><button data-page="documents">▧ &nbsp; Documents</button>
+<button data-page="attendance">◷ &nbsp; Attendance</button><button data-page="reports">▥ &nbsp; Weekly Reports</button>
+<button data-page="advisers">◎ &nbsp; Adviser Assignment</button><button data-page="users">⚙ &nbsp; Users & Roles</button>
+</nav><main><div class="heading"><div><small>COLLEGE OF COMPUTER STUDIES · OJT WORKSPACE</small><h2 id="pageTitle">Dashboard</h2></div><span id="role"></span></div><div id="alert" class="hidden"></div>
+<section id="dashboard" class="page"><div class="stats"><article><small>Total students</small><b id="nStudents">—</b></article><article><small>Questionnaires</small><b id="nQuestionnaires">—</b></article><article><small>Pending documents</small><b id="nPending">—</b></article><article><small>Deployed</small><b id="nDeployed">—</b></article></div><div class="panel"><h3>Recent students</h3><div id="recent"></div></div></section>
+<section id="students" class="page hidden"><div class="panel"><h3>Student records</h3><div id="studentTable"></div></div></section>
+<section id="questionnaire" class="page hidden"><div class="panel"><h3>Pre-OJT questionnaire</h3><form id="qForm" class="grid">
+<label>Academic year<input name="academic_year" placeholder="e.g. 2026–2027"></label><label>Preferred start date<input name="preferred_start" type="date"></label>
+<label>Location preference<select name="location_preference"><option>Laguna On-site</option><option>Hybrid</option><option>Remote</option><option>Flexible</option></select></label>
+<label>Preferred location<input name="preferred_location" placeholder="Municipality / city"></label><label>Preferred role<input name="preferred_role" placeholder="e.g. Web Developer"></label><label>Portfolio URL<input name="portfolio_url" type="url" placeholder="https://"></label>
+<label class="wide">Expected gains<textarea name="expected_gains" placeholder="What do you expect to gain from your OJT?"></textarea></label><label class="wide">Career goals<textarea name="career_goals" placeholder="Describe your post-OJT career goals."></textarea></label>
+<label>Awareness source<input name="awareness_source" placeholder="How did you learn about the opportunity?"></label><label class="wide">Anticipated challenges<textarea name="challenges"></textarea></label>
+<div class="wide"><h4>ICT skills assessment · 1 Beginner to 5 Advanced</h4><div id="skills" class="ratings"></div></div>
+<div class="wide"><h4>Work readiness · 1 Low to 5 High</h4><div id="readiness" class="ratings"></div></div>
+<label class="wide check"><input type="checkbox" name="privacy_ack" required> I acknowledge the LSPU OJT privacy notice.</label>
+<label class="wide check"><input type="checkbox" name="partner_sharing_choice"> I separately consent to sharing relevant information with potential partner companies.</label><button class="wide">Submit questionnaire</button></form></div></section>
+<section id="documents" class="page hidden"><div class="panel"><h3>Upload PDF document · Maximum 10 MB</h3><form id="uploadForm" class="grid"><label>Document type<select name="document_type" id="docType"></select></label><label>PDF file<input name="file" type="file" accept="application/pdf" required></label><button class="wide">Upload document</button></form></div><div class="panel"><h3>Document records</h3><div id="docTable"></div></div></section>
+<section id="attendance" class="page hidden"><div class="panel"><h3>Attendance recording</h3><p style="font-size:12px;color:#667085">Record your daily time-in and time-out. Your rendered hours are computed by the system.</p><button id="timeIn">Time in</button> <button id="timeOut" class="secondary">Time out</button><div id="attendanceTable" style="margin-top:18px"></div></div></section>
+<section id="reports" class="page hidden"><div class="panel"><h3>Submit weekly accomplishment report</h3><form id="reportForm" class="grid"><label>Week number<input name="week_no" type="number" min="1" max="52" required></label><label>Report title<input name="title" required></label><label class="wide">Accomplishments, activities, and learnings<textarea name="details" required placeholder="Summarize your work, outputs, and learnings for this week."></textarea></label><button class="wide">Submit weekly report</button></form></div><div class="panel"><h3>Weekly reports</h3><div id="reportTable"></div></div></section>
+<section id="advisers" class="page hidden"><div class="panel"><h3>Assign faculty adviser</h3><form id="adviserForm" class="grid"><label>Student ID or student number<input name="student_id" required></label><label>Faculty adviser email<input name="faculty_email" type="email" required></label><button class="wide">Assign adviser</button></form></div></section>
+<section id="users" class="page hidden"><div class="panel"><h3>Create authorized user</h3><form id="userForm" class="grid"><label>Full name<input name="full_name" required></label><label>Email<input name="email" type="email" required></label><label>Role<select name="role"><option>SYSTEM_ADMIN</option><option>DEAN</option><option>BSIT_COORDINATOR</option><option>BSCS_COORDINATOR</option><option>FACULTY_ADVISER</option><option>STUDENT</option></select></label><label>Program<select name="program_id"><option value="">Not applicable</option><option>BSIT</option><option>BSCS</option></select></label><button class="wide">Create user</button></form></div><div class="panel"><h3>Registered users</h3><div id="userTable"></div></div></section>
+</main></div></div><?!= include_('Client'); ?></body></html>
